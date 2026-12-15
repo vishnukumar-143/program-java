@@ -1,4 +1,4 @@
-Problem Statement
+Problem Statement(101)
 
 During a treasure hunt competition, Vikram discovers a digital locker that accepts only special numerical passwords. According to the instructions displayed on the locker, a password is considered valid when the sum of its individual digits is equal to the product of its individual digits.
 
