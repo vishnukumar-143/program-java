@@ -238,3 +238,25 @@ public class locker {
             System.out.println("Rejected");
     }
 }
+---------------------------------------------------------------------------------------------------------------------------------------
+regres
+
+import java.util.*;
+
+public class Fact{
+    public static int fact(int c,int n){
+      if(n==0){
+        System.out.println("count :"+c);
+         return 1;
+      }
+        System.out.println(n);
+        return n*fact(c+1,n-1);
+    }
+                                             
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int num = sc.nextInt();
+        int c=0;
+       System.out.println(fact(c,num));
+    }
+}
