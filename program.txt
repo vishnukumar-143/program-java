@@ -260,3 +260,51 @@ public class Fact{
        System.out.println(fact(c,num));
     }
 }
+--------------------------------------------------------------------------------------------------------------------------------------------
+locker in regres
+
+import java.util.*;
+public class locker {
+    public static void locker(int n,int s, int p){       
+      if(n==0){
+        if(s==p)
+            System.out.println("Accepted");
+          else
+            System.out.println("Not Accepted");
+          return;
+    }
+        s=s+(n%10);
+        p=p*(n%10);
+        n=n/10;
+        locker(n,s,p);
+            return;
+    }
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int num = sc.nextInt();
+        int sum=0,prod=1;
+        locker(num,sum,prod);
+    }
+}
+-----------------------------------------------------------------------------------------------------------------------------------------------
+reverse in regres
+
+import java.util.*;
+public class Reverse {
+      static int reverse(int n , int r){             
+             if(n==0){
+                return  r;
+             }
+             r=r*10+(n%10);
+             n=n/10;
+           return reverse (n,r);
+             }
+    
+    public static void main(String arg[]) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        int rev=0;
+      System.out.println(reverse(n,rev));
+    }
+}
+
