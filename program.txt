@@ -380,3 +380,110 @@ class Palindrome {
     }
 }
 -----------------------------------------------------------------------------------------------------------------------------------------------------
+Array 2
+
+import java.util.Scanner;
+class Array{
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+       int arr[]=new int[n];
+        for(int i=0;i<n;i++)
+            arr[i]=sc.nextInt();
+        System.out.print("Enter the lucky number :");
+            int ln=sc.nextInt();
+            int sum=0;        
+            for(int i=0;i<n;i++){
+                int num=arr[i];
+                while(num>0){
+       
+                 if(num%10==ln){
+                    sum=sum+arr[i];    
+                   break;
+                }    
+                    num=num/10;
+                }
+            }
+         System.out.println(sum);  
+    }
+}
+----------------------------------------------------------------------------------------------------------------------------------------------------
+min max in array
+import java.util.Scanner;
+class Array{
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+       int arr[]=new int[n];
+        for(int i=0;i<n;i++)
+            arr[i]=sc.nextInt();  
+            int max=arr[0];
+            int min=arr[0];
+            for(int i=0;i<n;i++){
+                int num=arr[i];
+                if(num>max)
+                    max=num;    
+                 if(num<min)
+                    min=num;            
+                 }
+                 System.out.println(max); 
+                 System.out.println(min);
+            }
+            }      
+------------------------------------------------------------------------------------------------------------------------------------------------------
+2nd mix 
+
+
+import java.util.Scanner;
+class Array{
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        int mi=0;
+       int arr[]=new int[n];
+        for(int i=0;i<n;i++)
+            arr[i]=sc.nextInt();  
+            int max=Integer.MIN_VALUE,MI=-1;
+            for(int i=0;i<n;i++){
+               if(max<arr[i]){
+                   max=arr[i];
+                   mi=i;
+               }
+                 }
+            max=Integer.MIN_VALUE;
+            for(int i=0;i<n;i++){
+               if(max<arr[i] && i!=mi){
+                   max=arr[i];
+               }
+               
+                 }
+         System.out.println(max);
+            }
+            }      
+
+
+
+import java.util.Scanner;
+class Array{
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        int mi=0;
+       int arr[]=new int[n];
+        for(int i=0;i<n;i++)
+            arr[i]=sc.nextInt();  
+            int max=Integer.MIN_VALUE,smax=Integer.MIN_VALUE;
+         for(int i=0;i<n;i++){
+        if(max<arr[i]){
+            smax=max;
+            max=arr[i];
+        }
+        else if(smax<arr[i] && max>arr[i])
+          smax=arr[i];
+         }
+         System.out.println(smax);                                                     
+    }    
+}
+
+              
+
