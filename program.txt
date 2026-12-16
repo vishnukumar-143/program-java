@@ -484,6 +484,34 @@ class Array{
          System.out.println(smax);                                                     
     }    
 }
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------
+k max value:
 
+import java.util.Scanner;
+class Array{
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+       int arr[]=new int[n];
+        for(int i=0;i<n;i++)
+            arr[i]=sc.nextInt();
+    int v[]=new int[n];  
+    System.out.print("enter k value :");
+     int k= sc.nextInt();
+        int max=0,mi=0;
+         for(int i=0;i<k;i++){  
+             max=Integer.MIN_VALUE;
+             mi=-1;
+             for(int j=0;j<n;j++){
+                 if(v[j]==0 && max<arr[j]){
+                 max=arr[j];
+                     mi=j;
+        }
+             }v[mi]=1;
+         }
+        System.out.println("K max value is :"+max);
+    }
+}
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------
               
 
