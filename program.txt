@@ -512,6 +512,54 @@ class Array{
         System.out.println("K max value is :"+max);
     }
 }
----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+---------------------------------------------------------------------------------------------------------------------------
+Home task
+
+1)import java.util.Scanner;
+
+class Binary {
+    static void convert(int n) {
+        if (n > 1) {
+            convert(n / 2);
+        }
+        System.out.print(n % 2);
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter a number: ");
+        int n = sc.nextInt();
+
+        System.out.print("Binary number: ");
+        convert(n);
+    }
+}
+
+
+2)
+import java.util.Scanner;
+
+class Main {
+    static int[] dp = new int[46];
+
+    static int countWays(int n) {
+        if (n == 0 || n == 1)
+            return 1;
+
+        if (dp[n] != 0)
+            return dp[n];
+
+        return dp[n] = countWays(n - 1) + countWays(n - 2);
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        int n = sc.nextInt();
+
+        System.out.println(countWays(n));
+    }
+}
               
 
