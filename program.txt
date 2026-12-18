@@ -702,3 +702,105 @@ class Main {
         System.out.println(us);
     }   
 }
+
+
+  
+2D array task:
+
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        int n=sc.nextInt();
+        int m=sc.nextInt();
+        int arr[][]=new int[n][m];
+        for(int i=0;i<n;i++){
+            for(int j=0;j<m;j++)
+                arr[i][j]=sc.nextInt();
+        }     
+        int ls=0,us=0;
+        for(int i=0;i<m;i++){
+            for(int j=0;j<n;j++)
+                System.out.print(arr[j][i]+" ");
+                System.out.println();   
+        }
+    }   
+}
+-------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Back track
+4way
+
+import java.util.*;
+class Main {
+    public static void subfun(int arr[][],int i,int j,int n,int m){
+        if(i<0 || j<0 || i>=n || j>=m || arr[i][j]==0)
+            return;
+        arr[i][j]=0;
+            subfun(arr,i-1,j,n,m);
+            subfun(arr,i+1,j,n,m);
+            subfun(arr,j-1,i,n,m);
+            subfun(arr,j+1,i,n,m);        
+    }
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        int n=sc.nextInt();
+        int m=sc.nextInt();
+        int arr[][]=new int[n][m];
+        int res=0;
+        for(int i=0;i<n;i++){
+            for(int j=0;j<m;j++)
+                arr[i][j]=sc.nextInt();
+      }     
+        for(int i=0;i<n;i++){
+            for(int j=0;j<n;j++){
+            if(arr[i][j]==1){
+            subfun(arr,i,j,n,m);
+            res++;
+            } 
+        }
+        }
+           System.out.println(res);
+    }   
+}
+
+8way
+
+import java.util.*;
+class Main {
+    public static void subfun(int arr[][],int i,int j,int n,int m){
+        if(i<0 || j<0 || i>=n || j>=m || arr[i][j]==0)
+            return;
+        arr[i][j]=0;
+            subfun(arr,i-1,j,n,m);
+            subfun(arr,i+1,j,n,m);
+            subfun(arr,j-1,i,n,m);
+            subfun(arr,j+1,i,n,m);
+            subfun(arr,i-1,j+1,n,m);
+            subfun(arr,j+1,i+1,n,m);
+            subfun(arr,j-1,i-1,n,m);
+            subfun(arr,i+1,j-1,n,m);
+        
+        
+    }
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        int n=sc.nextInt();
+        int m=sc.nextInt();
+        int arr[][]=new int[n][m];
+        int res=0;
+        for(int i=0;i<n;i++){
+            for(int j=0;j<m;j++)
+                arr[i][j]=sc.nextInt();
+      }     
+        for(int i=0;i<n;i++){
+            for(int j=0;j<n;j++){
+            if(arr[i][j]==1){
+            subfun(arr,i,j,n,m);
+            res++;
+            } 
+        }
+        }
+           System.out.println(res);
+    }   
+}
