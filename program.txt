@@ -676,4 +676,29 @@ class Main {
         }
     
 }
+----------------------------------------------------------------------------------------------------------------------------------------------
+2D array
 
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        int n=sc.nextInt();
+        int arr[][]=new int[n][n];
+        for(int i=0;i<n;i++){
+            for(int j=0;j<n;j++)
+                arr[i][j]=sc.nextInt();
+        }     
+        int ls=0,us=0;
+        for(int i=0;i<n;i++){
+            for(int j=0;j<n;j++){
+                if(i<j)
+                    us=us+arr[i][j];
+                else if(i>j)
+                    ls=ls+arr[i][j];
+            }
+        }
+        System.out.println(ls);
+        System.out.println(us);
+    }   
+}
