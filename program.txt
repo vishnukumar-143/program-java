@@ -642,7 +642,7 @@ class Main {
 ------------------------------------------------------------------------------------------------------------------------------------------------------
                                                                  Day-7
 
-vote system (task)
+The Secret Voting Investigation(task)
 
 import java.util.*;
 class Main {
