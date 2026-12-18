@@ -623,5 +623,57 @@ public class Main {
 
 
 -----------------------------------------------------------------------------------------------------------------------------------------------------
+Home task 
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        int n=sc.nextInt();
+        int sum= n*(n+1)/2;
+         int total=0;
+        int arr[]=new int[n];
+        for(int i=0;i<n-1;i++){
+            int a =sc.nextInt();
+            total=total+a;
+        }
+        int miss=sum-total;
+    System.out.println(miss);
+}}
+------------------------------------------------------------------------------------------------------------------------------------------------------
+                                                                 Day-7
 
+vote system (task)
+
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        int n=sc.nextInt();
+        int arr[]=new int[n];
+        for(int i=0;i<n;i++)
+            arr[i]=sc.nextInt();
+        int max=0;
+        for(int i=0;i<n;i++){
+            if(max<arr[i])
+                max=arr[i];
+        }
+        int freq[]=new int[max+1];
+        for(int i=0;i<n;i++)
+             freq[arr[i]]++;
+            int fm=0,mc=0,mi=0;
+             for(int i=0;i<max+1;i++){
+                 if(fm<freq[i]){
+                     fm=freq[i];
+                     mi=i;                    
+                 }
+                 if(fm==freq[i])
+                     mc++;
+             }
+            if(mc>1 && freq[mi]>n/2)
+                System.out.println("Majarity :"+mi);
+            else
+                System.out.println("no majarity");
+        }
+    
+}
 
