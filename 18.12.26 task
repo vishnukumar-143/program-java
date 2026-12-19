@@ -2,46 +2,37 @@
 
 
 import java.util.*;
-
 public class Main {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
-
         int n = sc.nextInt();
         int[] arr = new int[n];
         int[] ans = new int[n];
-
         Stack<Integer> stack = new Stack<>();
-
         for (int i = 0; i < n; i++) {
             arr[i] = sc.nextInt();
         }
-
         for (int i = n - 1; i >= 0; i--) {
-
             while (!stack.isEmpty() &&
                    arr[stack.peek()] <= arr[i]) {
                 stack.pop();
             }
-
             if (!stack.isEmpty()) {
                 ans[i] = stack.peek() - i;
             }
-
             stack.push(i);
         }
-
         for (int i = 0; i < n; i++) {
             System.out.print(ans[i] + " ");
         }
-
         sc.close();
     }
 }
 
 
-2)
 
+
+2)
 
 import java.util.*;
 
@@ -55,117 +46,85 @@ public class Main {
         for (int i = 0; i < n; i++) {
             arr[i] = sc.nextLong();
         }
-
         int left = 0;
         int right = n - 1;
-
         long maxArea = 0;
-
         while (left < right) {
-
             long height = Math.min(arr[left], arr[right]);
             long width = right - left;
-
             long area = height * width;
-
             maxArea = Math.max(maxArea, area);
-
             if (arr[left] < arr[right]) {
                 left++;
             } else {
                 right--;
             }
         }
-
         System.out.println(maxArea);
 
         sc.close();
     }
 }
 
+
+
+
 3)
 
 import java.util.*;
-
-public class Main {
-
-    static boolean canShip(long[] arr, int n,
-                           int days, long capacity) {
-
-        int requiredDays = 1;
-        long currentWeight = 0;
-
-        for (int i = 0; i < n; i++) {
-
-            if (currentWeight + arr[i] > capacity) {
-                requiredDays++;
-                currentWeight = 0;
-            }
-
-            currentWeight += arr[i];
-        }
-
-        return requiredDays <= days;
-    }
-
-    public static void main(String[] args) {
-
-        Scanner sc = new Scanner(System.in);
-
-        int n = sc.nextInt();
-        int days = sc.nextInt();
-
-        long[] arr = new long[n];
-
-        long low = 0;
-        long high = 0;
-
-        for (int i = 0; i < n; i++) {
-
-            arr[i] = sc.nextLong();
-
-            low = Math.max(low, arr[i]);
-            high += arr[i];
-        }
-
-        while (low < high) {
-
-            long mid = low + (high - low) / 2;
-
-            if (canShip(arr, n, days, mid)) {
-                high = mid;
-            } else {
-                low = mid + 1;
-            }
-        }
-
-        System.out.println(low);
-
-        sc.close();
-    }
+class Rotten
+{
+public static void main(String[] args) {
+Scanner sc = new Scanner(System.in);
+int n=sc.nextInt();
+int d=sc.nextInt();
+int arr[]=new int[n];
+	int minc=10;
+	for(int i=0;i<n;i++){
+		arr[i]=sc.nextInt();
+		minc=Math.max(minc,arr[i]);
+	}	
+	while(true){
+	int load=0;
+	int days =1;
+	for(int c:arr){
+		if(load+c>minc){
+			days++;
+			load=0;
+		}
+		load=load+c;	
 }
+	if(d>=days){
+		break;
+	}
+	else{
+		minc++;
+		continue;
+	}
+	}
+	System.out.println(minc);
+}
+	
+}
+
+
+
+
 
 4)
 
 
 import java.util.*;
-
 public class Main {
     public static void main(String[] args) {
-
         Scanner sc = new Scanner(System.in);
-
         int n = sc.nextInt();
-
         int[][] arr = new int[n][n];
-
         for (int i = 0; i < n; i++) {
             for (int j = 0; j < n; j++) {
                 arr[i][j] = sc.nextInt();
             }
         }
-
-        // Step 1: Transpose matrix
         for (int i = 0; i < n; i++) {
             for (int j = i + 1; j < n; j++) {
 
@@ -174,35 +133,30 @@ public class Main {
                 arr[j][i] = temp;
             }
         }
-
-        // Step 2: Reverse each row
         for (int i = 0; i < n; i++) {
 
             int left = 0;
             int right = n - 1;
-
             while (left < right) {
-
                 int temp = arr[i][left];
                 arr[i][left] = arr[i][right];
                 arr[i][right] = temp;
-
                 left++;
                 right--;
             }
         }
-
-        // Print rotated matrix
         for (int i = 0; i < n; i++) {
             for (int j = 0; j < n; j++) {
                 System.out.print(arr[i][j] + " ");
             }
             System.out.println();
         }
-
-        sc.close();
     }
 }
+
+
+
+5)
 import java.util.*;
 
 public class Main {
@@ -212,43 +166,32 @@ public class Main {
 
         int r = sc.nextInt();
         int c = sc.nextInt();
-
         int[][] arr = new int[r][c];
-
         for (int i = 0; i < r; i++) {
             for (int j = 0; j < c; j++) {
                 arr[i][j] = sc.nextInt();
             }
         }
-
         int top = 0;
         int bottom = r - 1;
         int left = 0;
         int right = c - 1;
 
         while (top <= bottom && left <= right) {
-
-            // Move left to right
             for (int i = left; i <= right; i++) {
                 System.out.print(arr[top][i] + " ");
             }
             top++;
-
-            // Move top to bottom
             for (int i = top; i <= bottom; i++) {
                 System.out.print(arr[i][right] + " ");
             }
             right--;
-
-            // Move right to left
             if (top <= bottom) {
                 for (int i = right; i >= left; i--) {
                     System.out.print(arr[bottom][i] + " ");
                 }
                 bottom--;
             }
-
-            // Move bottom to top
             if (left <= right) {
                 for (int i = bottom; i >= top; i--) {
                     System.out.print(arr[i][left] + " ");
@@ -257,8 +200,11 @@ public class Main {
             }
         }
 
-        sc.close();
+       }
     }
 }
 
-5)
+
+
+
+
