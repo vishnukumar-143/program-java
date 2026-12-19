@@ -804,3 +804,85 @@ class Main {
            System.out.println(res);
     }   
 }
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+                                                                       Day -9
+Orange Problem;
+
+
+import java.util.*;
+class Rotten
+{
+public static void main(String[] args) {
+Scanner sc = new Scanner(System.in);
+int n=sc.nextInt();
+int m=sc.nextInt();
+int arr[][]=new int[n][m];
+int fresh=0,min=0;
+for(int i=0;i<n;i++){
+  for(int j=0;j<m;j++){
+      arr[i][j]=sc.nextInt();
+      if(arr[i][j]==1)
+	fresh++;
+  }
+}
+if(fresh==0)
+System.out.println(min);
+else
+{
+   boolean rotten=true;
+   while(rotten)
+   {
+	rotten=false;
+	for(int i=0;i<n;i++)
+	{
+	  for(int j=0;j<m;j++)
+	   {
+	     if(arr[i][j]==2)
+	     {
+		if(i<n-1 && arr[i+1][j]==1)
+		{
+		  arr[i+1][j]=3;
+		  fresh--;
+		  rotten=true;
+		}
+		if(i>0 && arr[i-1][j]==1)
+		{
+		  arr[i-1][j]=3;
+		  fresh--;
+		  rotten=true;
+		}
+		if(j<m-1 && arr[i][j+1]==1)
+		{
+		  arr[i][j+1]=3;
+		  fresh--;
+		  rotten=true;
+		}
+		if(j>0 && arr[i][j-1]==1)
+		{
+		  arr[i][j-1]=3;
+		  fresh--;
+		  rotten=true;
+		}
+	    }
+	}
+	}
+	for(int i=0;i<n;i++)
+	{
+	  for(int j=0;j<m;j++)
+	   {
+		if(arr[i][j]==3)
+			arr[i][j]=2;
+	   }
+	}
+	if(rotten)
+	   min++;
+    }
+    if(fresh==0)
+	System.out.println(min);
+    else
+	System.out.println("-1");
+  }
+}
+}
+                                                                       
