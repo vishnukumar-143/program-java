@@ -289,4 +289,186 @@ Expected time complexity: O(1).
 
 Expected auxiliary space complexity: O(1).
 
+-------------------------------------------------------------------------------------------------------------------------------------------------------------
+The Intelligent Manufacturing Cost Estimator
+Difficulty: Intermediate to Advanced
 
+Concepts: Method overloading, compile-time polymorphism, method return values and mathematical calculations.
+
+Problem Statement
+A manufacturing company managed by Dr. Fernandez produces customized metal plates in different geometric shapes. Depending on customer requirements, the company manufactures square, rectangular and circular plates.
+
+The production engineer, Nandhini, discovers that maintaining separate cost calculation systems for every shape makes the manufacturing software difficult to manage.
+
+The company decides to introduce a unified calculation mechanism that accepts different measurements depending on the requested shape.
+
+The manufacturing cost of a plate depends on its surface area and the material selected by the customer.
+
+Steel costs ₹5 per square unit, aluminium costs ₹8 per square unit and copper costs ₹12 per square unit.
+
+The company wants all manufacturing cost calculations to be performed using methods having the same name but accepting different combinations of parameters.
+
+Given the shape, dimensions and material of each requested plate, write a Java program to calculate its manufacturing cost.
+
+Class and Method Requirements
+Define a class named ManufacturingEstimator.
+
+Overloaded methods:
+
+double calculateCost(int side, int material) – Calculates the manufacturing cost of a square plate.
+
+double calculateCost(int length, int breadth, int material) – Calculates the manufacturing cost of a rectangular plate.
+
+double calculateCost(double radius, int material) – Calculates the manufacturing cost of a circular plate.
+
+Additional method:
+
+- double getMaterialRate(int material) – Returns the manufacturing rate for the selected material.
+
+Manufacturing Formulas
+Shape
+
+Area
+
+Square
+
+Side × Side
+
+Rectangle
+
+Length × Breadth
+
+Circle
+
+π × Radius × Radius
+
+\[ \text{Manufacturing Cost}=\text{Area}\times\text{Material Rate} \]
+
+Use π = 3.141592653589793.
+
+Input Format
+The first line contains an integer N representing the number of manufacturing orders.
+
+The next N lines contain the shape type, dimensions and material type.
+
+Shape types:
+
+1 – Square: Side and material type.
+
+2 – Rectangle: Length, breadth and material type.
+
+3 – Circle: Radius and material type.
+
+Material types:
+
+1 – Steel
+
+2 – Aluminium
+
+3 – Copper
+
+Output Format
+Print the manufacturing cost of each order on a separate line, rounded to two decimal places.
+
+The last line contains the combined manufacturing cost of all orders, rounded to two decimal places.
+
+Sample Input 1:
+
+3
+1 4 1
+2 5 3 2
+3 2.0 1
+
+Sample Output 1:
+
+80.00
+120.00
+62.83
+262.83
+
+Sample Input 2:
+
+1
+1 10 3
+
+Sample Output 2:
+
+1200.00
+1200.00
+
+Sample Input 3:
+
+2
+2 10 5 1
+2 4 6 3
+
+Sample Output 3:
+
+250.00
+288.00
+538.00
+
+Sample Input 4:
+
+2
+3 1.0 2
+3 3.0 3
+
+Sample Output 4:
+
+25.13
+339.29
+364.42
+
+Sample Input 5:
+
+3
+1 5 2
+2 5 5 2
+1 5 3
+
+Sample Output 5:
+
+200.00
+200.00
+300.00
+700.00
+
+Sample Input 6:
+
+3
+1 2 1
+2 2 3 3
+3 0.5 2
+
+Sample Output 6:
+
+20.00
+72.00
+6.28
+98.28
+
+Constraints
+1 ≤ N ≤ 10⁴
+
+1 ≤ side, length, breadth ≤ 1000
+
+0.1 ≤ radius ≤ 1000
+
+1 ≤ shapeType ≤ 3
+
+1 ≤ materialType ≤ 3
+
+Method overloading must be implemented.
+
+All three cost calculation methods must have the same name.
+
+The circular plate method must accept the radius using the double data type.
+
+Use Math.PI for circular area calculations.
+
+Do not round individual costs before calculating the combined cost.
+
+Expected time complexity: O(N).
+
+Expected auxiliary space complexity: O(1).
