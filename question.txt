@@ -152,3 +152,141 @@ Constraints
 All elements must be preserved.
 
 Expected time complexity: O(R × C).
+
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+The Smart Electricity Billing System
+Difficulty: Basic
+
+Concepts: Class creation, instance variables, objects and instance methods.
+
+Problem Statement
+An electricity distribution company managed by Mr. Anderson plans to replace its manual billing process with a computerized system. Every household registered with the company has a unique consumer identification number, a consumer name and a record of electricity consumption.
+
+The billing officer, Dharshini, introduces a progressive charging system in which the first 100 units are charged at ₹2 per unit, the next 100 units at ₹3 per unit and any remaining units at ₹5 per unit.
+
+Additionally, every household must pay a fixed maintenance charge of ₹50, irrespective of its electricity consumption.
+
+The company wants to maintain each household's information as an independent entity so that electricity bills can be calculated and displayed without affecting other consumers' records.
+
+Write a Java program using classes, objects and methods to generate the electricity bill.
+
+Class and Method Requirements
+Define a class named ElectricityBill containing:
+
+Instance variables:
+
+int consumerId
+
+String consumerName
+
+int unitsConsumed
+
+Methods:
+
+void setDetails(int id, String name, int units) – Initializes consumer details.
+
+double calculateBill() – Calculates the electricity bill using progressive charges.
+
+void displayBill() – Displays the consumer details and final bill amount.
+
+Create an object of the class inside the main() method and invoke the appropriate methods.
+
+Input Format
+The first line contains an integer representing the consumer ID.
+
+The second line contains the consumer name.
+
+The third line contains the number of electricity units consumed.
+
+Output Format
+The first line contains the consumer ID and consumer name, separated by a space.
+
+The second line contains the total bill amount rounded to two decimal places.
+
+Sample Input 1:
+
+101
+Arun
+80
+
+Sample Output 1:
+
+101 Arun
+210.00
+
+Sample Input 2:
+
+102
+Jessica
+150
+
+Sample Output 2:
+
+102 Jessica
+400.00
+
+Sample Input 3:
+
+103
+Vikram
+250
+
+Sample Output 3:
+
+103 Vikram
+800.00
+
+Sample Input 4:
+
+104
+Meera
+0
+
+Sample Output 4:
+
+104 Meera
+50.00
+
+Sample Input 5:
+
+105
+Robert
+100
+
+Sample Output 5:
+
+105 Robert
+250.00
+
+Sample Input 6:
+
+106
+Nivetha
+200
+
+Sample Output 6:
+
+106 Nivetha
+550.00
+
+Constraints
+1 ≤ consumerId ≤ 10⁶
+
+1 ≤ consumerName.length() ≤ 50
+
+0 ≤ unitsConsumed ≤ 10⁵
+
+Consumer names contain only English letters.
+
+Electricity charges must be calculated progressively.
+
+All consumer information must be stored in instance variables.
+
+Bill calculation must be performed inside calculateBill().
+
+Expected time complexity: O(1).
+
+Expected auxiliary space complexity: O(1).
+
+
