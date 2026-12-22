@@ -1,0 +1,63 @@
+1.) Smart Parking Revenue System 
+import java.util.Scanner; 
+ 
+public class Main { 
+    public static void main(String[] args) { 
+        Scanner sc = new Scanner(System.in); 
+ 
+        int n = sc.nextInt(); 
+ 
+        int c30 = 0, c50 = 0, c100 = 0; 
+        int total = 0; 
+ 
+        for (int i = 0; i < n; i++) { 
+            int hours = sc.nextInt(); 
+ 
+            if (hours <= 2) { 
+                c30++; 
+                total += 30; 
+            } else if (hours <= 5) { 
+                c50++; 
+                total += 50; 
+            } else { 
+                c100++; 
+                total += 100; 
+            } 
+        } 
+ 
+        System.out.println(c30 + " " + c50 + " " + c100); 
+        System.out.println(total); 
+    } 
+} 
+ 
+2.) Digital Library's Secret Identification Code 
+import java.util.Scanner; 
+ 
+public class Main { 
+    public static void main(String[] args) { 
+        Scanner sc = new Scanner(System.in); 
+ 
+        String s = sc.next(); 
+ 
+        boolean[] seen = new boolean[26]; 
+ 
+        StringBuilder result = new StringBuilder(); 
+ 
+        int removed = 0; 
+ 
+        for (int i = 0; i < s.length(); i++) { 
+            char ch = s.charAt(i); 
+ 
+            if (!seen[ch - 'a']) { 
+                result.append(ch); 
+                seen[ch - 'a'] = true; 
+            } else { 
+                removed++; 
+            } 
+        } 
+ 
+        System.out.println(result); 
+        System.out.println(removed); 
+    } 
+} 
+ 
