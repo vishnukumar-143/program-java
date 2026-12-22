@@ -1038,3 +1038,54 @@ public class Main {
       } System.out.println("Panogram");
   }
 }
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+                                                                     Day-11
+
+
+The Smart Electricity Billing System
+
+
+import java.util.*; 
+     class ElectricityBill{
+        int no;
+        String n;
+        int u;
+   void setDetails(int no1, String n1, int u1){
+        n=n1;
+        no=no1;
+        u=u1;
+    } 
+       public  double calculateBill(){
+             double tot=0;
+             if(u>200){
+                u=u-200;
+                 tot=tot+(u*5)+550;
+             }
+            else  if( u <=200 &&  u >100){
+                u =u-100;
+                 tot=tot+(u*3)+250;
+             }
+             else{
+                 tot=tot+(u*2)+50;
+             }
+             return tot;
+    }
+         void displayBill(){
+             System.out.println(no+" "+n);
+             System.out.printf("%.2f",calculateBill());
+         }
+     }
+public class Main { 
+    public static void main(String[] args) { 
+        Scanner sc = new Scanner(System.in); 
+        String name=sc.nextLine();
+        int num = sc.nextInt(); 
+        int unit=sc.nextInt();
+        ElectricityBill s=new ElectricityBill();
+        s.setDetails(num,name,unit);
+        s.displayBill();
+    } 
+} 
+
+
+--------------------------------------------------------------------------------------------------------------------------------------------------------------
