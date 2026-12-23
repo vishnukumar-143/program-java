@@ -628,3 +628,170 @@ Delivery charges must be calculated inside an instance method.
 Expected time complexity: O(1).
 
 Expected auxiliary space complexity: O(1).
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+The Employee Transportation Allowance System
+Concepts: Single inheritance, extends keyword, super keyword and inherited methods.
+
+Problem Statement
+A multinational organization managed by Mr. Alexander maintains a digital record of its employees containing their identification numbers, names and basic salaries.
+
+The organization recently introduces a transportation allowance for employees who travel long distances to reach their workplace. The human resources manager, Harini, decides to extend the existing employee management system instead of developing an entirely new system.
+
+Employees travelling up to 10 kilometres receive an allowance equal to 5% of their basic salary. Employees travelling more than 10 kilometres but not exceeding 30 kilometres receive 10%, while employees travelling more than 30 kilometres receive 15%.
+
+The extended employee record must reuse the existing employee information and include the travelling distance and transportation allowance calculation.
+
+Write a Java program to calculate the final salary of an employee using inheritance.
+
+Class and Method Requirements
+Parent class: Employee
+
+Instance variables:
+
+int employeeId
+
+String employeeName
+
+double basicSalary
+
+Constructor:
+
+- Employee(int id, String name, double salary)
+
+Method:
+
+- void displayEmployee()
+
+Child class: TransportEmployee extends Employee
+
+Instance variable:
+
+- int distance
+
+Constructor:
+
+- TransportEmployee(int id, String name, double salary, int distance)
+
+Methods:
+
+double calculateAllowance()
+
+double calculateFinalSalary()
+
+void displaySalaryDetails()
+
+Use the super keyword to invoke the parent class constructor.
+
+Employee
+
+employeeId, employeeName
+
+basicSalary
+
+displayEmployee()
+
+extends
+
+TransportEmployee
+
+distance
+
+calculateAllowance()
+
+calculateFinalSalary()
+
+displaySalaryDetails()
+
+Input Format
+The first line contains the employee ID.
+
+The second line contains the employee name.
+
+The third line contains the basic salary.
+
+The fourth line contains the travelling distance in kilometres.
+
+Output Format
+The first line contains the employee ID and name.
+
+The second line contains the transportation allowance.
+
+The third line contains the final salary.
+
+Display monetary values rounded to two decimal places.
+
+Sample Input 1:
+
+101
+Arjun
+20000
+8
+
+Sample Output 1:
+
+101 Arjun
+1000.00
+21000.00
+
+Sample Input 2:
+
+102
+Jessica
+30000
+20
+
+Sample Output 2:
+
+102 Jessica
+3000.00
+33000.00
+
+Sample Input 3:
+
+103
+Vikram
+40000
+45
+
+Sample Output 3:
+
+103 Vikram
+6000.00
+46000.00
+
+Sample Input 4:
+
+104
+Meera
+25000
+10
+
+Sample Output 4:
+
+104 Meera
+1250.00
+26250.00
+
+Sample Input 5:
+
+105
+Robert
+50000
+30
+
+Sample Output 5:
+
+105 Robert
+5000.00
+55000.00
+
+Sample Input 6:
+
+106
+Nivetha
+60000
+31
+
+Sample Output 6:
+
+106 Nivetha
