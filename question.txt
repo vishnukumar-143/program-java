@@ -472,3 +472,159 @@ Do not round individual costs before calculating the combined cost.
 Expected time complexity: O(N).
 
 Expected auxiliary space complexity: O(1).
+
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------------
+The International Courier Booking System
+
+Difficulty: Basic to Intermediate
+
+Concepts: Parameterized constructors, constructor overloading, this keyword and instance methods.
+
+Problem Statement
+
+An international courier company managed by Christopher provides three different delivery services to its customers. Some customers prefer regular delivery, while others require faster transportation or additional insurance protection for valuable packages.
+
+The company charges ₹40 per kilogram for every package. Express delivery requires an additional charge of ₹100. Customers selecting insured delivery must pay an additional insurance charge equal to 2% of the declared package value.
+
+The booking system must support three different ways of registering a package depending on the information provided by the customer.
+
+When only the package identification number and weight are provided, regular delivery is automatically selected. When an express delivery option is provided, the corresponding delivery charge must be included. When the declared package value is also provided, the insurance charge must be calculated in addition to any applicable express delivery charge.
+
+Write a Java program that creates courier booking objects using different constructors and calculates their final transportation charges.
+
+Class and Method Requirements
+
+Define a class named CourierBooking containing:
+
+Instance variables:
+
+int packageId
+
+double weight
+
+boolean expressDelivery
+
+double declaredValue
+
+Overloaded constructors:
+
+CourierBooking(int packageId, double weight)
+
+CourierBooking(int packageId, double weight, boolean expressDelivery)
+
+CourierBooking(int packageId, double weight, boolean expressDelivery, double declaredValue)
+
+Methods:
+
+double calculateCharge() – Calculates the total delivery charge.
+
+void displayBooking() – Displays the package ID and final charge.
+
+Use the this keyword to initialize instance variables.
+
+Input Format
+
+The first line contains an integer T representing the booking type.
+
+T = 1: Regular booking.
+
+T = 2: Booking with a delivery preference.
+
+T = 3: Booking with a delivery preference and insurance.
+
+For T = 1, the second line contains the package ID and weight.
+
+For T = 2, the second line contains the package ID, weight and express delivery option.
+
+For T = 3, the second line contains the package ID, weight, express delivery option and declared package value.
+
+The express delivery option is represented by 1 for express delivery and 0 for regular delivery.
+
+Output Format
+
+The first line contains the package ID.
+
+The second line contains the total delivery charge rounded to two decimal places.
+
+Sample Input 1:
+
+1
+101 5
+
+Sample Output 1:
+
+101
+200.00
+
+Sample Input 2:
+
+2
+102 3 1
+
+Sample Output 2:
+
+102
+220.00
+
+Sample Input 3:
+
+2
+103 4 0
+
+Sample Output 3:
+
+103
+160.00
+
+Sample Input 4:
+
+3
+104 5 1 10000
+
+Sample Output 4:
+
+104
+500.00
+
+Sample Input 5:
+
+3
+105 2.5 0 5000
+
+Sample Output 5:
+
+105
+200.00
+
+Sample Input 6:
+
+1
+106 0.5
+
+Sample Output 6:
+
+106
+20.00
+
+Constraints
+
+1 ≤ T ≤ 3
+
+1 ≤ packageId ≤ 10⁶
+
+0.5 ≤ weight ≤ 100
+
+0 ≤ declaredValue ≤ 10⁷
+
+The express delivery option must be either 0 or 1.
+
+Constructor overloading must be implemented.
+
+The appropriate constructor must be invoked based on the booking type.
+
+Delivery charges must be calculated inside an instance method.
+
+Expected time complexity: O(1).
+
+Expected auxiliary space complexity: O(1).
