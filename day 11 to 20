@@ -27,3 +27,76 @@ class Bank {
          }
         }
 }                                                  
+-------------------------------------------------------------------------------------------------------------------------------------------------------------
+1) The International Courier Booking System
+
+ import java.util.*;
+class Bank
+{
+int id=0,exp=0;
+double wei=0,val=0;
+Bank(int id,double wei)
+{
+this.id=id;
+this.wei=wei;
+}
+Bank(int id,double wei,int exp)
+{
+this.id=id;
+this.wei=wei;
+this.exp=exp;
+}
+Bank(int id,double wei,int exp,double val)
+{
+this.id=id;
+this.wei=wei;
+this.exp=exp;
+this.val=val;
+}
+public double calculate()
+{
+double res=0;
+res=wei*40;
+if(exp==1)
+res=res+100;
+if(val!=0)
+res=res+((val*2)/100);
+return res;
+}
+public void print()
+{
+System.out.print(id+" ");
+System.out.printf("%.2f\n",calculate());
+}
+public static void main(String arg[])
+{
+Scanner sc=new Scanner(System.in);
+int ch=sc.nextInt();
+switch(ch)
+{
+case 1:
+int id1=sc.nextInt();
+double w1=sc.nextDouble();
+Bank b1=new Bank(id1,w1);
+b1.print();
+break;
+case 2:
+int id2=sc.nextInt();
+double w2=sc.nextDouble();
+int exp2=sc.nextInt();
+Bank b2=new Bank(id2,w2,exp2);
+b2.print();
+break;
+case 3:
+int id3=sc.nextInt();
+double w3=sc.nextDouble();
+int exp3=sc.nextInt();
+double val=sc.nextDouble();
+Bank b3=new Bank(id3,w3,exp3,val);
+b3.print();
+break;
+}
+}
+}
+-------------------------------------------------------------------------------------------------------------------------------------------------------------
+
