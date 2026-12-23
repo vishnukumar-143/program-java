@@ -99,4 +99,117 @@ break;
 }
 }
 -------------------------------------------------------------------------------------------------------------------------------------------------------------
+single inheritence:
 
+
+
+import java.util.Scanner;   
+public class sample{
+    
+public static void main(String[] args) {
+    rect r1=new rect();
+    r1.get(14);
+    r1.print();
+    r1.getrect(20,10);
+    r1.printrect();
+    
+}
+}
+     public class circle{
+        int res=0;
+        public void get(int r){
+            res=r;
+        }
+        public void print(){
+            System.out.println(3.14*res*res);
+        }
+    }
+    public class rect extends circle{
+        int len=0;
+        int br=0;       
+        public void getrect(int l,int b){
+            len=l;
+            br=b;
+        }
+        public void printrect(){
+            System.out.println(len*br);
+        }
+    }
+
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Super key with single inheritence:
+
+
+import java.util.Scanner;   
+public class sample{
+    
+public static void main(String[] args) {
+    rect r1=new rect(14,10,20);
+    r1.print();
+    r1.printrect();
+    
+}
+}
+     public class circle{
+        int res=0;
+        public circle(int r){
+            res=r;
+        }
+        public void print(){
+            System.out.println(3.14*res*res);
+        }
+    }
+    public class rect extends circle{
+        int len=0;
+        int br=0;       
+        public rect(int r,int l,int b){
+            super(r);
+            len=l;
+            br=b;
+        }
+        public void printrect(){
+            System.out.println(len*br);
+        }
+    }
+    ------------------------------------------------------------------------------------------------------------------------------------------------------
+override with single inheritence
+
+import java.util.Scanner;   
+public class sample{
+    
+public static void main(String[] args) {
+    rect r1=new rect(14,10,20);
+    r1.print(); 
+}
+}
+     public class circle{
+        int res=0;
+        public circle(int r){
+            res=r;
+        }
+        public void print(){
+            System.out.println(3.14*res*res);
+        }
+    }
+    public class rect extends circle{
+        int len=0;
+        int br=0;       
+        public rect(int r,int l,int b){
+            super(r);
+            len=l;
+            br=b;
+        }
+        public void print(){
+            super.print();
+            System.out.println(len*br);
+        }
+    }
+    ---------------------------------------------------------------------------------------------------------------------------------------------------------------------
+    note:
+    final key used:
+    final method()-> not allow override
+    final variable-->not allow to change the value of variable
+    final class --> not allow to inheritence.
+
+
+    
