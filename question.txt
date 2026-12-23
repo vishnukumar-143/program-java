@@ -795,3 +795,182 @@ Nivetha
 Sample Output 6:
 
 106 Nivetha
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+The International Student Certification System
+Concepts: Multilevel inheritance, constructor chaining and inherited member accessibility.
+
+Problem Statement
+An international educational institution introduces a professional certification programme for students completing both academic and technical training.
+
+The institution already maintains a basic student information system containing registration numbers and student names. A separate academic module maintains the marks obtained by each student in three subjects.
+
+The certification department wants to extend these existing modules to determine whether a student qualifies for professional certification.
+
+A student qualifies for a Gold certificate if the average mark is at least 85, a Silver certificate if the average is at least 70, and a Bronze certificate if the average is at least 50.
+
+However, a student who scores below 40 in any individual subject is not eligible for certification, irrespective of the average mark.
+
+Write a Java program to integrate student information, academic performance and certification eligibility using a three-level inheritance structure.
+
+Class and Method Requirements
+Class 1: Student
+
+Variables:
+
+int registerNumber
+
+String studentName
+
+Method:
+
+- void displayStudent()
+
+Class 2: AcademicRecord extends Student
+
+Variables:
+
+int mark1
+
+int mark2
+
+int mark3
+
+Methods:
+
+int calculateTotal()
+
+double calculateAverage()
+
+Class 3: Certification extends AcademicRecord
+
+Methods:
+
+String determineCertificate()
+
+void displayResult()
+
+Every class must contain an appropriate parameterized constructor.
+
+Student
+
+Personal information
+
+AcademicRecord
+
+Marks, total and average
+
+Certification
+
+Eligibility and final certificate
+
+Input Format
+The first line contains the registration number.
+
+The second line contains the student name.
+
+The third line contains three space-separated subject marks.
+
+Output Format
+The first line contains the registration number and student name.
+
+The second line contains the total marks.
+
+The third line contains the average rounded to two decimal places.
+
+The fourth line contains Gold, Silver, Bronze or Not Eligible.
+
+Sample Input 1:
+
+101
+Sophia
+90 85 95
+
+Sample Output 1:
+
+101 Sophia
+270
+90.00
+Gold
+
+Sample Input 2:
+
+102
+Kavin
+70 75 80
+
+Sample Output 2:
+
+102 Kavin
+225
+75.00
+Silver
+
+Sample Input 3:
+
+103
+Daniel
+50 60 55
+
+Sample Output 3:
+
+103 Daniel
+165
+55.00
+Bronze
+
+Sample Input 4:
+
+104
+Priyanka
+100 100 30
+
+Sample Output 4:
+
+104 Priyanka
+230
+76.67
+Not Eligible
+
+Sample Input 5:
+
+105
+Thomas
+40 40 40
+
+Sample Output 5:
+
+105 Thomas
+120
+40.00
+Not Eligible
+
+Sample Input 6:
+
+106
+Ananya
+85 85 85
+
+Sample Output 6:
+
+106 Ananya
+255
+85.00
+Gold
+
+Constraints
+1 ≤ registerNumber ≤ 10⁶
+
+1 ≤ studentName.length() ≤ 50
+
+0 ≤ mark1, mark2, mark3 ≤ 100
+
+Multilevel inheritance must be implemented.
+
+Constructor chaining must be implemented using super.
+
+Total and average calculations must be performed in AcademicRecord.
+
+Certification eligibility must be determined in Certification.
+
+Expected time complexity: O(1).
