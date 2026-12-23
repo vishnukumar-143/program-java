@@ -265,4 +265,58 @@ public class Main {
     } 
 }
 -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-                                                                     Day-12
+                                                                      Day-12
+    The Employee Transportation Allowance System                                                           
+
+
+
+import java.util.*;
+public class Main{
+   public static void main(String args[]){
+      Scanner sc = new Scanner(System.in);
+      int id=sc.nextInt();
+      String name=sc.next();
+      double salary=sc.nextDouble();
+      int distance=sc.nextInt();
+      TransportEmployee t=new TransportEmployee(id,name,salary,distance);
+      t.displaySalaryDetails();
+    }
+}
+public class Employee{
+   int employeeId;
+   String employeeName;
+   double basicSalary;
+   public Employee(int id,String name,double salary){
+      employeeId=id;
+      employeeName=name;
+      basicSalary=salary;
+   }
+   public void displayEmployee(){
+         System.out.println(employeeId+" "+employeeName);
+   }
+}
+class TransportEmployee extends Employee{
+   int distance;
+   public TransportEmployee(int id,String name,double salary,int distance){
+      super(id,name,salary);
+      this.distance=distance;
+   }
+   double calculateAllowance(){
+      if(distance<=10)
+         return (basicSalary*5)/100;
+      else if(distance<=3
+)
+         return (basicSalary*10)/100;
+      else
+         return (basicSalary*15)/100;
+   }
+   double calculateFinalSalary(){
+      return basicSalary+calculateAllowance();
+   }
+   void displaySalaryDetails(){
+      displayEmployee();
+      System.out.printf("%.2f\n",calculateAllowance());
+      System.out.printf("%.2f\n",calculateFinalSalary());
+   }
+}
+
