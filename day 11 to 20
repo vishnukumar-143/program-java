@@ -211,5 +211,76 @@ public static void main(String[] args) {
     final variable-->not allow to change the value of variable
     final class --> not allow to inheritence.
 
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+The International Student Certification System
 
+import java.util.*;
+public class Main{
+   public static void main(String args[]){
+      Scanner sc = new Scanner(System.in);
+      int registerNumber=sc.nextInt();
+      String studentName=sc.next();
+      int mark1=sc.nextInt();
+      int mark2=sc.nextInt();
+      int mark3=sc.nextInt();
+      Certification c=new Certification(registerNumber,studentName, mark1,mark2,mark3);
+      c.displayResult();
+    }
+}
+public class Student{
+   int registerNumber;
+   String studentName;
+   public Student(int rn,String sn){
+      registerNumber=rn;
+      studentName=sn;
+   }
+   public void displayStudent(){
+        System.out.println(registerNumber+ " " +studentName);
+    }
+}
+public class AcademicRecord extends Student{
+   int mark1;
+   int mark2;
+   int mark3;
+   public AcademicRecord(int rn,String sn,int m1,int m2,int m3){
+      super(rn,sn);
+      mark1=m1;
+      mark2=m2;
+      mark3=m3;
+   }
+   int calculateTotal(){
+      return mark1+mark2+mark3;
+   }
+   double calculateAverage(){
+      return calculateTotal()/3;
+   }
+}
+public class Certification extends AcademicRecord{
+   public Certification(int rn,String sn,int m1, int m2,int m3) {
+        super(rn,sn,m1,m2,m3);
+    }
+   public String determineCertificate() {
+        if (mark1<40 || mark2<40 || mark3<40) {
+            return "Not Eligible";
+        }
+        double avg=calculateAverage();
+        if (avg>=85) {
+            return "Gold";
+        } else if (avg>=70) {
+            return "Silver";
+        }else if(avg>=50) {
+            return "Bronze";
+        }else if(avg>=41){
+           return "Eligible";
+        }else{
+            return "Not Eligible";
+        }
+    }
+   public void displayResult(){
+        displayStudent();
+        System.out.println(calculateTotal());
+        System.out.printf("%.2f%n",calculateAverage());
+        System.out.println(determineCertificate());
+    }
+}
     
