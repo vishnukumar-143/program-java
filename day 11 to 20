@@ -363,3 +363,94 @@ V = 2*side1+2*side2;
 return V;
 }
 }
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Interface
+
+import java.util.Scanner;
+class main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int ch=sc.nextInt();
+        switch (ch) {
+            case 1:
+                vechicle v=new Bike();
+                int n=sc.nextInt();
+                v.engineType(n);
+                break;
+            case 2:
+                Electric_vechicle v1=new Bike();
+                int ch1=sc.nextInt();
+                v1.capacity(ch1);
+                    break;
+        }
+    }
+}
+interface vechicle {
+    public void engineType(int n);
+}
+interface Electric_vechicle {
+    public void capacity(int ch);
+}
+class Bike implements vechicle,Electric_vechicle {
+    public void engineType(int n){
+        if(n==1){
+            System.out.println("petrol");
+        }
+        else if (n==2) {
+            System.out.println("desel");
+        }
+        else {
+            System.out.println("invalid input");
+        }
+        }
+    public void capacity(int ch){
+        Scanner sc = new Scanner(System.in);
+        int c=sc.nextInt();
+        System.out.println("Bike Capacity is:"+c);
+    }
+    }
+----------------------------------------------------------
+Interface student
+import java.util.Scanner;
+class main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("enter Avg mark:");
+                int avg=sc.nextInt();
+        System.out.print("medal count:");
+               int count=sc.nextInt();
+                academic v=new student();
+                v.Grade(avg);
+        if (count==0) {
+               System.out.println("no medal");  
+        }
+        else {
+            sports v1=new student();             
+                 v1.medal(count);
+        }
+        }
+        }
+    
+
+interface academic {
+    public void Grade(int n);
+}
+interface sports {
+    public void medal(int count);
+}
+public class student implements academic,sports {
+    public void Grade(int avg){
+        if(avg>=70){
+            System.out.println("good");
+        }
+        else if (avg>=50) {
+            System.out.println("average");
+        }
+        else {
+            System.out.println("bad");
+        }
+    }
+    public void medal(int count){
+        System.out.println("no of medal :"+count);
+    }
+}
