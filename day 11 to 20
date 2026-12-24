@@ -283,4 +283,83 @@ public class Certification extends AcademicRecord{
         System.out.println(determineCertificate());
     }
 }
+
+    -------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Upcasting And Downcasting
+  import java.util.Scanner;   
+public class sample{
     
+public static void main(String[] args) {
+    circle r1=new rect();
+    rect r2=(rect)r1;
+    r1.get(12);
+    r2.getrect(10,15);
+    r1.print();
+}
+}
+     public class circle{
+        int res=0;
+        public void get(int r){
+            res=r;
+        }
+        public void print(){
+            System.out.println(3.14*res*res);
+        }
+    }
+    public class rect extends circle{
+        int len=0;
+        int br=0;       
+        public void getrect(int l,int b){
+            len=l;
+            br=b;
+        }
+        public void print(){
+            super.print();
+            System.out.println(len*br);
+        }
+    }
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Abstract
+
+
+class Demo
+{
+public static void main(String arg[ ])
+{
+Rectangle r=new Rectangle(5,10);
+System.out.println("Area of Rectangle ="+ r.area( ));
+System.out.println("Voulme of Rectangle =" + r.volume( ));
+}
+}
+abstract class Polygon
+{
+int a;
+Polygon(int s)
+{
+a=s;
+}
+abstract double area( );
+abstract double volume( );
+}
+class Rectangle extends Polygon
+{
+double side1, side2;
+Rectangle(double s1, double s2)
+{
+super(4);
+side1 = s1;
+side2 = s2;
+}
+double area( )
+{
+double a;
+a = side1 * side2;
+return a;
+}
+double volume( )
+{
+double V;
+V = 2*side1+2*side2;
+return V;
+}
+}
