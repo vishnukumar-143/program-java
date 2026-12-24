@@ -319,4 +319,300 @@ class TransportEmployee extends Employee{
       System.out.printf("%.2f\n",calculateFinalSalary());
    }
 }
+---------------------------------------------------------------------------------------------------------------------------
+                                                     Day-12
 
+1. Secure Digital Wallet Transaction Network
+
+import java.util.*;
+
+class DigitalWallet {
+    private int walletId;
+    private String ownerName;
+    private long balance;
+
+    static int success = 0, failed = 0;
+
+    DigitalWallet(int id, String name, long bal) {
+        walletId = id;
+        ownerName = name;
+        balance = bal;
+    }
+
+    boolean deposit(long amount) {
+        if (amount > 0) {
+            balance += amount;
+            success++;
+            return true;
+        }
+        failed++;
+        return false;
+    }
+
+    boolean withdraw(long amount) {
+        if (amount > 0 && amount <= balance) {
+            balance -= amount;
+            success++;
+            return true;
+        }
+        failed++;
+        return false;
+    }
+
+    boolean transfer(DigitalWallet receiver, long amount) {
+        if (amount > 0 && amount <= balance && this != receiver) {
+            balance -= amount;
+            receiver.balance += amount;
+            success++;
+            return true;
+        }
+        failed++;
+        return false;
+    }
+
+    void displayWallet() {
+        System.out.println(walletId + " " + ownerName + " " + balance);
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        int n = sc.nextInt();
+        int q = sc.nextInt();
+
+        HashMap<Integer, DigitalWallet> map = new HashMap<>();
+        DigitalWallet[] arr = new DigitalWallet[n];
+
+        for (int i = 0; i < n; i++) {
+            int id = sc.nextInt();
+            String name = sc.next();
+            long bal = sc.nextLong();
+
+            arr[i] = new DigitalWallet(id, name, bal);
+            map.put(id, arr[i]);
+        }
+
+        for (int i = 0; i < q; i++) {
+            char type = sc.next().charAt(0);
+
+            boolean result;
+
+            if (type == 'D') {
+                int id = sc.nextInt();
+                long amount = sc.nextLong();
+                result = map.get(id).deposit(amount);
+            }
+            else if (type == 'W') {
+                int id = sc.nextInt();
+                long amount = sc.nextLong();
+                result = map.get(id).withdraw(amount);
+            }
+            else {
+                int id1 = sc.nextInt();
+                int id2 = sc.nextInt();
+                long amount = sc.nextLong();
+                result = map.get(id1).transfer(map.get(id2), amount);
+            }
+
+            System.out.println(result ? "Success" : "Failed");
+        }
+
+        for (DigitalWallet w : arr) {
+            w.displayWallet();
+        }
+
+        System.out.println(DigitalWallet.success + " " + DigitalWallet.failed);
+    }
+}
+
+2. Intelligent Hotel Reservation System
+
+
+import java.util.*;
+
+class HotelRoom {
+    int nights;
+
+    HotelRoom(int n) {
+        nights = n;
+    }
+
+    double calculateRoomCharge() {
+        return 0;
+    }
+
+    double calculateDiscount() {
+        return 0;
+    }
+
+    double calculateFinalAmount() {
+        return calculateRoomCharge() - calculateDiscount();
+    }
+}
+
+class StandardRoom extends HotelRoom {
+    StandardRoom(int n) {
+        super(n);
+    }
+
+    @Override
+    double calculateRoomCharge() {
+        return nights * 1500;
+    }
+
+    @Override
+    double calculateDiscount() {
+        return nights >= 5 ? calculateRoomCharge() * 0.10 : 0;
+    }
+}
+
+class DeluxeRoom extends HotelRoom {
+    DeluxeRoom(int n) {
+        super(n);
+    }
+
+    @Override
+    double calculateRoomCharge() {
+        return nights * 2500;
+    }
+
+    @Override
+    double calculateDiscount() {
+        return nights >= 4 ? calculateRoomCharge() * 0.15 : 0;
+    }
+}
+
+class LuxurySuite extends HotelRoom {
+    LuxurySuite(int n) {
+        super(n);
+    }
+
+    @Override
+    double calculateRoomCharge() {
+        return nights * 5000;
+    }
+
+    @Override
+    double calculateDiscount() {
+        return nights >= 3 ? calculateRoomCharge() * 0.20 : 0;
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        int type = sc.nextInt();
+        int nights = sc.nextInt();
+
+        HotelRoom room;
+
+        if (type == 1)
+            room = new StandardRoom(nights);
+        else if (type == 2)
+            room = new DeluxeRoom(nights);
+        else
+            room = new LuxurySuite(nights);
+
+        System.out.printf("%.2f%n", room.calculateRoomCharge());
+        System.out.printf("%.2f%n", room.calculateDiscount());
+        System.out.printf("%.2f%n", room.calculateFinalAmount());
+    }
+}
+
+3. Renewable Energy Monitoring System
+
+
+import java.util.*;
+
+abstract class PowerPlant {
+    String plantName;
+
+    PowerPlant(String name) {
+        plantName = name;
+    }
+
+    abstract double calculateEnergy();
+
+    double calculateRevenue() {
+        return calculateEnergy() * 6;
+    }
+
+    void displayReport() {
+        System.out.println(plantName);
+        System.out.printf("%.2f%n", calculateEnergy());
+        System.out.printf("%.2f%n", calculateRevenue());
+    }
+}
+
+class SolarPlant extends PowerPlant {
+    double panels, power, hours;
+
+    SolarPlant(String name, double a, double b, double c) {
+        super(name);
+        panels = a;
+        power = b;
+        hours = c;
+    }
+
+    double calculateEnergy() {
+        return panels * power * hours;
+    }
+}
+
+class WindPlant extends PowerPlant {
+    double turbines, power, hours;
+
+    WindPlant(String name, double a, double b, double c) {
+        super(name);
+        turbines = a;
+        power = b;
+        hours = c;
+    }
+
+    double calculateEnergy() {
+        return turbines * power * hours * 0.40;
+    }
+}
+
+class HydroPlant extends PowerPlant {
+    double flow, height, hours;
+
+    HydroPlant(String name, double a, double b, double c) {
+        super(name);
+        flow = a;
+        height = b;
+        hours = c;
+    }
+
+    double calculateEnergy() {
+        return flow * height * 9.81 * 0.85 * hours;
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        int type = sc.nextInt();
+        String name = sc.next();
+
+        double a = sc.nextDouble();
+        double b = sc.nextDouble();
+        double c = sc.nextDouble();
+
+        PowerPlant plant;
+
+        if (type == 1)
+            plant = new SolarPlant(name, a, b, c);
+        else if (type == 2)
+            plant = new WindPlant(name, a, b, c);
+        else
+            plant = new HydroPlant(name, a, b, c);
+
+        plant.displayReport();
+    }
+}
+-------------------------------------------------------------------------------------------------------------------
