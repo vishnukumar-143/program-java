@@ -28,6 +28,8 @@ class Bank {
         }
 }                                                  
 -------------------------------------------------------------------------------------------------------------------------------------------------------------
+                                                                    Day-12
+
 1) The International Courier Booking System
 
  import java.util.*;
@@ -285,6 +287,9 @@ public class Certification extends AcademicRecord{
 }
 
     -------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+                                                        Day-13
+
 Upcasting And Downcasting
   import java.util.Scanner;   
 public class sample{
@@ -454,3 +459,26 @@ public class student implements academic,sports {
         System.out.println("no of medal :"+count);
     }
 }
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+                                                                            Day-14
+
+Exception Handling
+
+import java.util.*;
+class Sample {
+    public static void main(String[] args) {
+        try {
+        Scanner sc = new Scanner(System.in);
+        int a=sc.nextInt();
+        int b=sc.nextInt();
+        System.out.println(a/b);
+        }
+        catch (ArithmeticException e) {
+            System.out.println("input 0 not allow");
+        }
+        catch (InputMismatchException e) {
+            System.out.println("Give Int Number only");
+        }
+    }
+}
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------
