@@ -974,3 +974,198 @@ Total and average calculations must be performed in AcademicRecord.
 Certification eligibility must be determined in Certification.
 
 Expected time complexity: O(1).
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+The International Flight Reservation System
+Difficulty: Intermediate to Advanced
+
+Concepts: Custom checked exceptions, throw, throws, encapsulation and exception propagation.
+
+Problem Statement
+An international airline managed by Mr. Christopher introduces a computerized reservation system for passengers travelling between different countries.
+
+Every flight has a limited number of available seats. Passengers can reserve multiple seats in a single transaction, provided their booking request satisfies the airline's reservation policies.
+
+A passenger must be at least 18 years old to independently make a reservation. A maximum of six seats can be reserved in a single booking. Additionally, the requested number of seats must not exceed the available seats.
+
+Each seat costs ₹2500.
+
+The reservation officer, Nandhini, wants the system to identify the exact reason whenever a reservation cannot be completed.
+
+When multiple booking conditions are violated, the system must report the first violation in the following order:
+
+Invalid passenger age.
+
+Invalid booking quantity.
+
+Insufficient available seats.
+
+A rejected reservation must not reduce the available seats or contribute to the airline's revenue.
+
+Class and Method Requirements
+Class: FlightReservation
+
+Private variables:
+
+int availableSeats
+
+long totalRevenue
+
+int successfulBookings
+
+int failedBookings
+
+Methods:
+
+void reserveSeats(String name, int age, int seats)
+
+int getAvailableSeats()
+
+long getTotalRevenue()
+
+void displaySummary()
+
+Custom exception classes:
+
+InvalidAgeException extends Exception
+
+InvalidSeatQuantityException extends Exception
+
+InsufficientSeatsException extends Exception
+
+The reserveSeats() method must declare the custom exceptions using throws.
+
+Input Format
+The first line contains two integers S and N representing the initial available seats and number of booking requests.
+
+The next N lines contain the passenger name, age and requested seats.
+
+Output Format
+For every booking request, print the passenger name followed by one of the following messages:
+
+Booking Confirmed
+
+Invalid Age
+
+Invalid Seat Quantity
+
+Insufficient Seats
+
+After processing all requests, print the remaining seats, total revenue, and successful and failed booking counts on three separate lines.
+
+Sample Input 1:
+
+20 3
+Arun 25 4
+Meera 30 5
+David 22 3
+
+Sample Output 1:
+
+Arun Booking Confirmed
+Meera Booking Confirmed
+David Booking Confirmed
+8
+30000
+3 0
+
+Sample Input 2:
+
+10 3
+Jessica 16 2
+Kevin 25 7
+Robert 30 4
+
+Sample Output 2:
+
+Jessica Invalid Age
+Kevin Invalid Seat Quantity
+Robert Booking Confirmed
+6
+10000
+1 2
+
+Sample Input 3:
+
+5 3
+Priya 25 4
+John 30 3
+Sophia 22 1
+
+Sample Output 3:
+
+Priya Booking Confirmed
+John Insufficient Seats
+Sophia Booking Confirmed
+0
+12500
+2 1
+
+Sample Input 4:
+
+10 2
+Daniel 15 10
+Anitha 25 0
+
+Sample Output 4:
+
+Daniel Invalid Age
+Anitha Invalid Seat Quantity
+10
+0
+0 2
+
+Sample Input 5:
+
+0 2
+Henry 30 1
+Kavin 22 2
+
+Sample Output 5:
+
+Henry Insufficient Seats
+Kavin Insufficient Seats
+0
+0
+0 2
+
+Sample Input 6:
+
+12 4
+Divya 18 6
+Thomas 40 6
+Rahul 25 1
+Michelle 17 2
+
+Sample Output 6:
+
+Divya Booking Confirmed
+Thomas Booking Confirmed
+Rahul Insufficient Seats
+Michelle Invalid Age
+0
+30000
+2 2
+
+Constraints
+0 ≤ S ≤ 10⁶
+
+1 ≤ N ≤ 10⁵
+
+1 ≤ age ≤ 100
+
+−100 ≤ requestedSeats ≤ 100
+
+Passenger names contain English letters only.
+
+A valid reservation must contain between one and six seats.
+
+Three separate custom checked exceptions must be implemented.
+
+Use throw, throws and try-catch.
+
+A failed reservation must not modify the available seats or revenue.
+
+Expected time complexity: O(N).
+
+Expected auxiliary space complexity: O(1).
