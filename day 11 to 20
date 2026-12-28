@@ -481,4 +481,26 @@ class Sample {
         }
     }
 }
+
+user defind error
+
+import java.util.*;
+class Sample {
+    public static void main(String[] args)  throws Add_exc{
+        Scanner sc = new Scanner(System.in);
+        int a=sc.nextInt();
+        int b=sc.nextInt();
+        int c=a+b;
+        if(c>500) 
+            throw new Add_exc();
+        else {
+            System.out.println(c);
+        }
+    }
+}
+class Add_exc extends Exception {
+    public Add_exc(){
+        System.out.println("Value out of limit");
+    }
+}
 ------------------------------------------------------------------------------------------------------------------------------------------------------------------------
