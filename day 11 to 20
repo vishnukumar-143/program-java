@@ -606,3 +606,28 @@ return "Voltage alert";
 }
 }
 ------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+                                                                                Day-15
+import java.util.*;
+class sample {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n=sc.nextInt();
+        int arr[]=new int[n];
+        for (int i = 0; i < n; i++) {
+            arr[i]=sc.nextInt();
+        }
+        System.out.print("enter a key vlaue :");
+        int key=sc.nextInt();
+        for (int i = 0; i < n; i++) {
+            if(key==arr[i]){
+                System.out.println("found :"+ arr[i+1]);
+                System.exit(0);
+            }
+        }
+                System.out.println("Not found");
+
+        }
+
+    }
+
+    Server and package code on the doucument                                                                            
