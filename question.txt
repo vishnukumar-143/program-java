@@ -1169,3 +1169,100 @@ A failed reservation must not modify the available seats or revenue.
 Expected time complexity: O(N).
 
 Expected auxiliary space complexity: O(1).
+-----------------------------------------------------------------------------------------------
+The Automated Product Registration System
+Concepts: Search insert position and lower bound.
+
+Problem Statement
+An international manufacturing company managed by Benjamin maintains a digital catalogue containing unique product identification numbers arranged in ascending order.
+
+Whenever a new product is manufactured, the registration department must determine its appropriate position in the existing catalogue without disturbing the ascending arrangement.
+
+If the product identification number already exists, the system must return its current position. Otherwise, it must identify the position where the new identification number should be inserted.
+
+The software engineer, Akshaya, wants to determine the appropriate position without physically inserting the product into the array.
+
+Develop an efficient searching mechanism to solve this problem.
+
+Input Format
+The first line contains an integer N.
+
+The second line contains N distinct product identification numbers in ascending order.
+
+The third line contains the new product identification number K.
+
+Output Format
+Print the zero-based index of the existing product or the position where the new product should be inserted.
+
+Sample Input 1:
+
+4
+1 3 5 6
+5
+
+Sample Output 1:
+
+2
+
+Sample Input 2:
+
+4
+1 3 5 6
+2
+
+Sample Output 2:
+
+1
+
+Sample Input 3:
+
+4
+1 3 5 6
+7
+
+Sample Output 3:
+
+4
+
+Sample Input 4:
+
+4
+10 20 30 40
+5
+
+Sample Output 4:
+
+0
+
+Sample Input 5:
+
+1
+100
+150
+
+Sample Output 5:
+
+1
+
+Sample Input 6:
+
+6
+10 20 30 40 50 60
+45
+
+Sample Output 6:
+
+4
+
+Constraints
+1 ≤ N ≤ 10⁶
+
+−10⁹ ≤ arr[i], K ≤ 10⁹
+
+All array elements are distinct.
+
+The array must not be modified.
+
+Expected searching time complexity: O(log N).
+
+Expected auxiliary space complexity: O(1).
