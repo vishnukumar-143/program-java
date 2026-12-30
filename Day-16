@@ -12,7 +12,7 @@ class search {
         int l=0,r=n-1;
         while (l<=r) {
             int mid=(l+r)/2;
-            if(arr[mid]==key && key<=arr[mid+1]){
+            if(arr[mid]==key){
                 System.out.println("Found :"+mid);
                 System.exit(0);
             }
