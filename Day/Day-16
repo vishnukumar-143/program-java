@@ -119,4 +119,35 @@ class search {
       System.out.println(Arrays.toString(arr));
         }
     }
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+--Selection sort--
 
+import java.util.*;
+class search {
+ public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n=sc.nextInt();
+        int arr[]=new int[n];
+ 
+        for(int i=0;i<n;i++){
+            arr[i]=sc.nextInt();
+        }
+      for (int i = 0;i<n-1; i++) {
+          int min=i;
+          for (int j=i; j < n; j++) {
+          if(arr[j]<arr[min]){
+              min=j;
+          }
+          }
+         if (arr[i]!=arr[min]) {
+              int t=arr[i];
+              arr[i]=arr[min];
+              arr[min]=t;
+              }
+              }         
+     System.out.println(Arrays.toString(arr));
+      }
+      
+        }
+    
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------
