@@ -1266,3 +1266,112 @@ The array must not be modified.
 Expected searching time complexity: O(log N).
 
 Expected auxiliary space complexity: O(1).
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+The Historical Transaction Investigation
+
+Concepts: First occurrence, last occurrence and modified binary search.
+
+Problem Statement
+
+A financial investigation department managed by Mr. Christopher maintains historical transaction records arranged in ascending order of transaction amounts.
+
+During an investigation, the financial analyst, Nivetha, identifies a suspicious transaction amount that may appear multiple times in the database.
+
+The department wants to retrieve the entire range of records associated with that particular transaction amount.
+
+However, some transaction amounts appear thousands of times. Searching through every occurrence individually would delay the investigation.
+
+Develop an efficient program to determine the starting position, ending position and total number of records containing the specified transaction amount.
+
+Input Format
+
+The first line contains an integer N.
+
+The second line contains N transaction amounts sorted in non-decreasing order.
+
+The third line contains the transaction amount K to be searched.
+
+Output Format
+
+Print the first occurrence index, last occurrence index and total number of occurrences.
+
+If the transaction amount does not exist, print -1 -1 0.
+
+Target = 20, First occurrence = 1, Last occurrence = 4
+
+Sample Input 1:
+
+7
+10 20 20 20 20 30 40
+20
+
+Sample Output 1:
+
+1 4 4
+
+Sample Input 2:
+
+6
+1 2 3 4 5 6
+4
+
+Sample Output 2:
+
+3 3 1
+
+Sample Input 3:
+
+5
+8 8 8 8 8
+8
+
+Sample Output 3:
+
+0 4 5
+
+Sample Input 4:
+
+5
+10 20 30 40 50
+25
+
+Sample Output 4:
+
+-1 -1 0
+
+Sample Input 5:
+
+6
+1 1 1 2 3 4
+1
+
+Sample Output 5:
+
+0 2 3
+
+Sample Input 6:
+
+7
+2 4 6 8 10 10 10
+10
+
+Sample Output 6:
+
+4 6 3
+
+Constraints
+
+1 ≤ N ≤ 10⁶
+
+−10⁹ ≤ arr[i], K ≤ 10⁹
+
+Duplicate elements are permitted.
+
+The array is sorted in non-decreasing order.
+
+Linear traversal to count occurrences is not permitted.
+
+Expected searching time complexity: O(log N).
+
+Expected auxiliary space complexity: O(1).
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------
