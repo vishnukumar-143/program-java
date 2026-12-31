@@ -251,3 +251,65 @@ class Solution {
 }
 
 -------------------------------------------------------------------------
+Koko Eating Bananas
+
+
+class Solution {
+    public int minEatingSpeed(int[] piles, int h) {
+
+        int low = 1;
+        int high = 0;
+
+        // Find maximum pile
+        for (int pile : piles) {
+            high = Math.max(high, pile);
+        }
+
+        // Binary Search
+        while (low < high) {
+
+            int mid = low + (high - low) / 2;
+            long hours = 0;
+
+            // Calculate total hours
+            for (int pile : piles) {
+                hours += (pile + (long) mid - 1) / mid;
+            }
+
+            if (hours <= h) {
+                high = mid;
+            } else {
+                low = mid + 1;
+            }
+        }
+
+        return low;
+    }
+}
+
+
+
+Find Minimum in Rotated Sorted Array
+
+
+class Solution {
+    public int findMin(int[] nums) {
+
+        int left = 0;
+        int right = nums.length - 1;
+
+        while (left < right) {
+
+            int mid = left + (right - left) / 2;
+
+            if (nums[mid] > nums[right]) {
+                left = mid + 1;
+            } 
+            else {
+                right = mid;
+            }
+        }
+
+        return nums[left];
+    }
+}
