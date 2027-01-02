@@ -214,3 +214,118 @@ class Node {
         next=null;
     }
 }
+
+
+
+---Single linkedlist---Insert at Mid
+
+import java.util.*;
+class sLL {
+    public static void main(String arg[]){
+        Scanner sc = new Scanner(System.in);
+        Node head=null;
+        for (int i = 0; i < 5; i++) {
+            int d=sc.nextInt();
+            head=insertBegin(head,d);
+        }
+        head=display(head);
+        int d=sc.nextInt();
+        head=insertEnd(head,d);
+        head=display(head);
+        d=sc.nextInt();
+        int pos=sc.nextInt();
+        head=insertmid(head,d,pos);
+        head=display(head);
+        head=delfirst(head);
+        head=display(head);
+    }
+    public static Node delfirst(Node head){
+         Node temp=head;
+        if (temp==null) {
+            System.out.println("not possible");
+        }
+        else {
+            head=head.next;
+            System.out.print("After First node removed :");
+        }
+                    return head;
+    }
+    public static Node insertmid(Node head,int d,int pos){
+        Node nn=new Node(d); 
+        if (head==null) {
+            head=nn;
+            return head;
+        }
+        int count=0;
+        Node temp=head;
+        while (temp!=null) {
+            count++;
+            temp=temp.next;
+        }
+        System.out.println(count);
+        if(pos>count+1||pos<1){
+            System.out.println("impossible");
+            return head;
+        }
+        if(pos==1){
+            head=insertBegin(head,d);
+            return head;
+        }
+        if (pos==count+1) {
+            head=insertEnd(head,d);
+            return head;
+        }
+        Node temp1=head;
+        for (int i = 0; i < pos-2; i++)
+            temp1=temp1.next;
+        nn.next=temp1.next;
+        temp1.next=nn;
+        return head;
+    }
+    public static Node insertEnd(Node head,int d){
+         Node nn=new Node(d); 
+        if (head==null) {
+            return head;
+    }
+        Node temp=head;
+        while (temp.next!=null) {
+            temp=temp.next; 
+        }
+        temp.next=nn;
+            return head;
+    }
+    public static Node insertBegin(Node head,int d){
+         Node nn=new Node(d); 
+        if (head==null) {
+            head=nn;
+            return head;
+        }
+        nn.next=head;
+        head=nn;
+        return head;
+    }
+  public static Node display(Node head){
+       if(head==null)
+      System.out.println("list is empty");
+else {
+    Node temp=head;
+    while (temp!=null) {
+        if(temp.next!=null)
+        System.out.print(temp.data+"->");
+        else
+            System.out.println(temp.data);
+        temp=temp.next;
+    }
+    System.out.println();
+}
+return head;
+}
+}
+class Node {
+    int data;
+    Node next;
+    public Node(int d){
+        data=d;
+        next=null;
+    }
+}
